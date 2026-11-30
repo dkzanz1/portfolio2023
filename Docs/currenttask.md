@@ -60,7 +60,3 @@
   * Validate live Web3Forms contact submission on the deployed domain.
 
 ---
-
-## Session Wrap-Up Anchors
-- **Current Focus:** Task 1.1 (Lighthouse border theme reactivity) & Task 1.2 (Projects text contrast)
-- **Branch State:** `main` (synced, `projectHistory.md` saved)

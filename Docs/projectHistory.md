@@ -75,3 +75,7 @@ Completed: Task 1.1 (lighthouse border light-theme reactivity) and Task 1.2 (pro
 Uncommitted working tree: src/index.css, src/components/ProjectCard/ProjectCard.module.css, src/components/ProjectCard/projectCardList/ProjectCardList.module.css, and Docs/currenttask.md have unstaged changes ready to commit (or stash if needed).
 
 Next focus: Task 1.3 (aligning social icon colors in light mode).
+
+## Session Wrap-Up Anchors
+- **Current Focus:** Task 1.1 (Lighthouse border theme reactivity) & Task 1.2 (Projects text contrast)
+- **Branch State:** `main` (synced, `projectHistory.md` saved)

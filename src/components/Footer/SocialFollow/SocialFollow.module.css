@@ -1,4 +1,6 @@
 .iconContainer {
+    --social-icon-color: rgb(254, 255, 254);
+  --social-icon-hover: #38bdf8;
     display:flex;
     flex-direction: row;
     align-items: center;
@@ -11,8 +13,13 @@
     /* Standard 8: Let clicks pass through to the background video */
     pointer-events: none;
     }
+    :global(.light) .iconContainer,
+    :global([data-theme="light"]) .iconContainer {
+  --social-icon-color: #0f172a;
+  --social-icon-hover: #0369a1;
+}
 .socialContainerTitle {
-    color: var(--primary-color, rgb(254, 255, 254));
+    color: var(--primary-color,var(--social-icon-color));
     margin-right: clamp(1rem, 2vw, 2rem);
     font-size: clamp(1rem, 2vw, 1rem);
     font-weight: 600;
@@ -27,12 +34,15 @@
     width: 40px;  /* Gives a uniform square click target */
     height: 40px; 
     border-radius: 50%; /* Optional: gives a sleek circular hover target */
-    transition: transform 0.2s ease, color 0.2s ease;
+    color: var(--text-color, var(--social-icon-color));
+transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.6s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-.socialContainerIconLink:hover {
+.socialContainerIconLink:hover,
+.socialContainerIconLink:focus {
     transform: translateY(-5px) scale(1.1);
-    color: var(--hover-color, #00f2ff); /* High-visibility nautical glow */
+    color: var(--accent-color, var(--social-icon-hover)); /* High-visibility nautical glow */
 }
     
 
