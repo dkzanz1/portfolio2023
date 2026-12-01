@@ -23,7 +23,7 @@
 ---
 
 ## 2. Mobile Layout & Overflow Fixes
-- [ ] **Task 2.1: Center & Contain Mobile Social Icons (Item 4)**
+- [x] **Task 2.1: Center & Contain Mobile Social Icons (Item 4)**
   * Check `.footerContents` and mobile social link wrappers in `Footer.module.css`.
   * Replace fixed offsets or `100vw` container widths with centered flex wrapping (`flex-wrap: wrap; justify-content: center;`).
   * Ensure all social tap targets remain at least `44px × 44px` and stay within safe viewport bounds on narrow screens (`375px`).
