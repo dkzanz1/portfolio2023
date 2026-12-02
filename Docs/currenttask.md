@@ -15,7 +15,7 @@
   * Set project card body text to crisp high-contrast light text (`var(--text-primary)` / `#ffffff`).
   * Highlight project card titles with the signature blue accent while maintaining a 4.5:1 minimum accessibility contrast ratio.
 
-- [ ] **Task 1.3: Align Social Icon Colors in Light Mode (Item 8)**
+- [x] **Task 1.3: Align Social Icon Colors in Light Mode (Item 8)**
   * Inspect fill/stroke and color rules for social icons in `Footer.module.css` / `Burger.module.css`.
   * Replace static blue overrides with theme custom properties so icons update when toggling light mode.
   * Ensure hover states maintain proper contrast against light-theme backgrounds.
