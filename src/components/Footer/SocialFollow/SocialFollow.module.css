@@ -4,6 +4,7 @@
     display:flex;
     flex-direction: row;
     flex-wrap: wrap;
+    justify-content: center;
     align-items: center;
     gap: 0.5rem;
     padding: clamp(1.5rem, 6vh, 3rem) 1rem; /* Syncs with 10vw Spine */
