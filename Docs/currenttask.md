@@ -7,9 +7,14 @@
   * Enforce strict `aspect-ratio` and absolute overlay centering (`inset: 0`) on image stack containers.
   * Prevent pre-styled or secondary avatar frames from rendering higher or out of alignment during initial load.
 
----
+---- **Task 2.3 HeroCard Avatar Framing & Morph Sequence**
+
+- Adjust `.avatarWrapper` and portrait image positioning on smaller screens so hair/headroom is not clipped.
+  - Show the plain base portrait (`imgNoLight`) clearly on initial load before transitioning into the blue morph phases (`imgMinBlue` / `imgBlueLight`), and review any top-down/section transition behavior in `HeroCard.module.css`.
+ [ ]2.4 review the process of delivery that is give the desired effect normal face to min blue to light blue in dark mode ask for the relevent files for this 
 
 ## 3. Navigation & Section Landing Alignment
+
 - [ ] **Task 3.1: Calibrate Viewport Section Landing (Item 1)**
   * Evaluate anchor navigation targets (`#about`, `#skills`, `#projects`, `#contact`).
   * Apply `scroll-margin-top` to section containers or implement a viewport-aware smooth scroll helper.
@@ -18,6 +23,7 @@
 ---
 
 ## 4. Visual Polish, Destinations & Live Verification
+
 - [ ] **Task 4.1: Redesign / Polish Boat Icon (Item 6)**
   * Review current boat graphic implementation (SVG / CSS asset).
   * Evaluate vector alternatives: minimal stroke SVG silhouette, subtle wave integration, or streamlined motion accent.
