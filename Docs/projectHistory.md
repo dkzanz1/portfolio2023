@@ -79,3 +79,26 @@ Next focus: Task 1.3 (aligning social icon colors in light mode).
 ## Session Wrap-Up Anchors
 - **Current Focus:** Task 1.1 (Lighthouse border theme reactivity) & Task 1.2 (Projects text contrast)
 - **Branch State:** `main` (synced, `projectHistory.md` saved)
+## 1. CSS & Theme Reactivity audit
+- [x] **Task 1.1: Fix Lighthouse Border Theme Switch (Item 2)**
+  * Audit border styling on the lighthouse photo container in `About.module.css`.
+  * Replace hardcoded blue border with a theme-aware CSS custom property via  index.css and set standard colors([data-theme='light']`).
+  * Verify border transitions smoothly between dark and light themes without getting stuck on blue.
+
+- [x] **Task 1.2: Upgrade Projects Text & Title Contrast (Item 3)**
+  * Audit typography and background tint rules inside `Projects.module.css`.
+  * Set project card body text to crisp high-contrast light text (`var(--text-primary)` / `#ffffff`).
+  * Highlight project card titles with the signature blue accent while maintaining a 4.5:1 minimum accessibility contrast ratio.
+
+- [x] **Task 1.3: Align Social Icon Colors in Light Mode (Item 8)**
+  * Inspect fill/stroke and color rules for social icons in `Footer.module.css` / `Burger.module.css`.
+  * Replace static blue overrides with theme custom properties so icons update when toggling light mode.
+  * Ensure hover states maintain proper contrast against light-theme backgrounds.
+
+---
+
+## 2. Mobile Layout & Overflow Fixes
+- [x] **Task 2.1: Center & Contain Mobile Social Icons (Item 4)**
+  * Check `.footerContents` and mobile social link wrappers in `Footer.module.css`.
+  * Replace fixed offsets or `100vw` container widths with centered flex wrapping (`flex-wrap: wrap; justify-content: center;`).
+  * Ensure all social tap targets remain at least `44px × 44px` and stay within safe viewport bounds on narrow screens (`375px`).

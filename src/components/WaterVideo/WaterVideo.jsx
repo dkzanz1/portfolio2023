@@ -11,6 +11,7 @@ const WaterVideo = () => {
           loop
           muted
           playsInline
+          preload="metadata"
           className={styles.videoElement}
           /* Temporarily comment out the poster if you don't have the image yet */
           /* poster="/me-poster.jpg" */

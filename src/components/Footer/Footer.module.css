@@ -3,8 +3,11 @@
    ============================================================ */
 
 .footer {
+    box-sizing: border-box;
     width: 100%;
-    /* Standard 6: Fluid padding to match HeroCard's breathability */
+    max-width: 100%;
+    min-width: 0;
+  
     padding: clamp(1.5rem, 5vh, 3rem) 0;
     background: transparent; /* Allows water video to show through if overflow isn't hidden */
     display: flex;
@@ -13,9 +16,15 @@
 }
 
 .footerContents {
-    width: 100%;
-    max-width: 100%;
-    padding: 0 2%;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1200px;
+  min-width: 0;
+  padding: 0 clamp(1rem, 5vw, 3rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
 }
 
 .dynocopy {
@@ -31,7 +40,7 @@
 /* Tablet/Desktop Escalation */
 @media (min-width: 768px) {
     .footer {
-        /* Aligning with the "Lead Developer" clean aesthetic */
+        
         border-top: 1px solid rgba(15, 192, 124, 0.1); 
     }
 }

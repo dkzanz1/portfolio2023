@@ -13,6 +13,7 @@ import WaterVideo from "../WaterVideo/WaterVideo.jsx";
 function HeroCard({ theme }) {
   const boatRef = useRef(null);
   const videoContainerRef = useRef(null);
+  const hasMountedThemeEffect = useRef(false);
 
   // 1. Morph Phase State ('base' -> 'minBlue' -> 'blueLight')
   const [morphPhase, setMorphPhase] = useState("base");
@@ -81,6 +82,10 @@ function HeroCard({ theme }) {
 
   //Theme Prop Listener (Switches off Blue, turns on Yellow)
   useEffect(() => {
+    if (!hasMountedThemeEffect.current) {
+      hasMountedThemeEffect.current = true;
+      return;
+    }
     let timer;
 
     if (theme === "light") {
