@@ -136,62 +136,45 @@
   transform: scale(1.03);
 }
 
-/* Base style for stacked avatar images */
-.circleImg,
-.imgBase {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 90%;
-  filter: brightness(1.1) contrast(1.2) saturate(1.8);
-  pointer-events: none;
-  will-change: opacity;
-  opacity: 0;
-}
-
-.imgBase {
-  z-index: 1;
-  opacity: 1;
-}
-
 /* Shared stack geometry & centering for all avatar layers */
-.circleImg,
-.imgBase,
-.imgMinBlue,
-.imgBlueLight,
-.imgMinYel,
-.imgYellowLight {
+.circleImg {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   aspect-ratio: 1 / 1;
   object-fit: cover;
+  object-position: 50% 90%;
+  filter: brightness(1.1) contrast(1.2) saturate(1.8);
   pointer-events: none;
   opacity: 0;
   will-change: opacity;
 }
 
+/* Plain portrait visible first on load */
+.imgBase {
+  z-index: 1;
+  opacity: 1;
+}
+
 .imgMinBlue {
   z-index: 2;
-  transition: opacity 10s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: opacity 5s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .imgBlueLight {
   z-index: 3;
-  transition: opacity 5s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: opacity 4s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .imgMinYel {
   z-index: 4;
-  transition: opacity 1s ease-in-out;
+  transition: opacity 4s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .imgYellowLight {
   z-index: 5;
-  transition: opacity 5s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: opacity 4s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .circleImg.active {
@@ -340,7 +323,7 @@
     margin-bottom: 0;
   }
 
-  /* CHANGE: Fixed invalid minmax(3.0, ...) unit to minmax(0, ...) and moved desktop gradient to --hero-desktop-overlay-bg. */
+  /* CHANGE: Fixed desktop grid column sizing and routed desktop gradient through --hero-desktop-overlay-bg. */
   .overlay {
     display: grid;
     grid-template-columns: minmax(0, 1.3fr) minmax(260px, 1fr);

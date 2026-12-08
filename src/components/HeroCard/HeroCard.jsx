@@ -10,53 +10,90 @@ import boatImage from "../../assets/images/boat.svg";
 import styles from "./HeroCard.module.css";
 import WaterVideo from "../WaterVideo/WaterVideo.jsx";
 
+/**
+ * Renders the hero section with a decode-gated plain portrait hold before
+ * transitioning into cybernetic blue/yellow states and damped boat motion.
+ * @param {object} props - Component props.
+ * @param {string} props.theme - Active theme identifier ("dark" or "light").
+ */
 function HeroCard({ theme }) {
   const boatRef = useRef(null);
   const videoContainerRef = useRef(null);
+  const imgBaseRef = useRef(null);
   const hasMountedThemeEffect = useRef(false);
 
-  // 1. Morph Phase State ('base' -> 'minBlue' -> 'blueLight')
+  // Dark-mode sequence: 'base' -> 'minBlue' -> 'blueLight' (held until theme changes)
   const [morphPhase, setMorphPhase] = useState("base");
+  // Light-mode sequence: 'none' -> 'minYel' -> 'yellowLight'
   const [yellowPhase, setYellowPhase] = useState("none");
 
   useEffect(() => {
-    // 1. Force web page to always load in dark mode
+    // Enforce default dark mode on initial mount
     document.documentElement.setAttribute("data-theme", "dark");
 
-    // PHASE 2: Morph to imgMinBlue (starts almost immediately, transitions over 10s)
-    const timer1 = setTimeout(() => {
-      setMorphPhase("minBlue");
-    }, 60);
+    let isCancelled = false;
+    let minBlueTimer;
+    let blueLightTimer;
 
-    // PHASE 3: Morph to imgBlueLight (starts 10s later, transitions over 5s)
-    const timer2 = setTimeout(() => {
-      setMorphPhase("blueLight");
-    }, 8101);
+    const startBlueSequence = () => {
+      if (isCancelled) return;
 
-    // LERP Physics logic
+      // Hold decoded plain portrait before starting minBlue fade
+      minBlueTimer = setTimeout(() => {
+        if (isCancelled) return;
+        setMorphPhase((prev) => (prev === "base" ? "minBlue" : prev));
+      }, 1500);
+
+      // Advance to full blue light after minBlue fade begins
+      blueLightTimer = setTimeout(() => {
+        if (isCancelled) return;
+        setMorphPhase((prev) => (prev === "minBlue" ? "blueLight" : prev));
+      }, 6500);
+    };
+
+    const baseImg = imgBaseRef.current;
+    if (baseImg && typeof baseImg.decode === "function") {
+      baseImg.decode().then(startBlueSequence).catch(startBlueSequence);
+    } else if (baseImg && baseImg.complete) {
+      startBlueSequence();
+    } else if (baseImg) {
+      baseImg.addEventListener("load", startBlueSequence, { once: true });
+      baseImg.addEventListener("error", startBlueSequence, { once: true });
+    } else {
+      startBlueSequence();
+    }
+
     const boat = boatRef.current;
     const videoContainer = videoContainerRef.current;
-    if (!boat || !videoContainer) return;
+    if (!boat || !videoContainer) {
+      return () => {
+        isCancelled = true;
+        clearTimeout(minBlueTimer);
+        clearTimeout(blueLightTimer);
+        if (baseImg) {
+          baseImg.removeEventListener("load", startBlueSequence);
+          baseImg.removeEventListener("error", startBlueSequence);
+        }
+      };
+    }
 
-    // 1. POSITION TRACKING
     let targetX = 0;
     let targetY = 0;
     let currentX = 0;
     let currentY = 0;
     const speed = 0.0095;
+    let isActive = true;
+    let animationFrame;
 
     const handleMouseMove = (e) => {
       const centerX = window.innerWidth / 2;
       const centerY = window.innerHeight / 2;
-
-      // Update where we WANT the boat to go
       targetX = (e.clientX - centerX) * 0.75;
       targetY = (e.clientY - centerY) * 0.75;
     };
 
     const animate = () => {
-      // 3. THE PHYSICS (LERP)
-      // Instead of jumping to the mouse, move a small % of the distance every frame
+      if (!isActive) return;
       currentX += (targetX - currentX) * speed;
       currentY += (targetY - currentY) * speed;
 
@@ -64,51 +101,56 @@ function HeroCard({ theme }) {
         boatRef.current.style.transform = `translate3d(calc(-50% + ${currentX}px), calc(-50% + ${currentY}px), 0)`;
       }
 
-      // Keep the animation loop running
-      requestAnimationFrame(animate);
+      animationFrame = requestAnimationFrame(animate);
     };
 
-    // Start the loop and the listener
-    const animationFrame = requestAnimationFrame(animate);
+    animationFrame = requestAnimationFrame(animate);
     videoContainer.addEventListener("mousemove", handleMouseMove);
 
     return () => {
-      clearTimeout(timer1);
-      clearTimeout(timer2);
+      isCancelled = true;
+      isActive = false;
+      clearTimeout(minBlueTimer);
+      clearTimeout(blueLightTimer);
       cancelAnimationFrame(animationFrame);
       videoContainer.removeEventListener("mousemove", handleMouseMove);
+      if (baseImg) {
+        baseImg.removeEventListener("load", startBlueSequence);
+        baseImg.removeEventListener("error", startBlueSequence);
+      }
     };
   }, []);
 
-  //Theme Prop Listener (Switches off Blue, turns on Yellow)
   useEffect(() => {
     if (!hasMountedThemeEffect.current) {
       hasMountedThemeEffect.current = true;
       return;
     }
-    let timer;
+
+    let yellowTimer;
+    let darkRestoreTimer;
 
     if (theme === "light") {
-      // Clear dark-mode blue active state so blue doesn't stick around underneath
+      // Clear dark-mode blue state and fade into light-mode yellow
       setMorphPhase("base");
-
-      // Start light-mode yellow morph
       setYellowPhase("minYel");
-      timer = setTimeout(() => {
+      yellowTimer = setTimeout(() => {
         setYellowPhase("yellowLight");
-      }, 5000);
+      }, 4000);
     } else {
-      // Clear yellow overlays when toggling back to dark mode
+      // Clear yellow overlays and transition smoothly back into blue light
       setYellowPhase("none");
-
-      // Restore blue state
-      setMorphPhase("blueLight");
+      setMorphPhase("minBlue");
+      darkRestoreTimer = setTimeout(() => {
+        setMorphPhase("blueLight");
+      }, 4000);
     }
 
-    return () => clearTimeout(timer);
+    return () => {
+      clearTimeout(yellowTimer);
+      clearTimeout(darkRestoreTimer);
+    };
   }, [theme]);
-
-  // Helper or handler for light theme toggle (can be tied to your Theme toggle button)
 
   return (
     <section
@@ -134,54 +176,57 @@ function HeroCard({ theme }) {
 
       <div className={styles.overlay}>
         <div className={styles.avatarWrapper}>
-          {/* Base normal avatar */}
           <img
+            ref={imgBaseRef}
             src={imgNoLight}
             alt="Paul Zolik - normal portrait hand-drawn sketch"
+            fetchPriority="high"
+            decoding="sync"
             className={`${styles.circleImg} ${styles.imgBase}`}
           />
-          {/* 2. Min Blue (Morphs in over 10s) */}
           <img
             src={imgMinBlue}
             alt="Paul Zolik - min cybernetic blue"
+            decoding="async"
             className={`${styles.circleImg} ${styles.imgMinBlue} ${
               morphPhase === "minBlue" || morphPhase === "blueLight"
                 ? styles.active
                 : ""
             }`}
           />
-
-          {/* 3. Full Blue Light (Morphs in over 5s) */}
           <img
             src={imgBlueLight}
             alt="Paul Zolik - full cybernetic blue light"
+            decoding="async"
             className={`${styles.circleImg} ${styles.imgBlueLight} ${
               morphPhase === "blueLight" ? styles.active : ""
             }`}
           />
-          {/* 4. Min Yellow (Theme toggle trigger) */}
           <img
             src={imgMinYel}
             alt="Paul Zolik - min yellow light"
+            decoding="async"
             className={`${styles.circleImg} ${styles.imgMinYel} ${
               yellowPhase === "minYel" || yellowPhase === "yellowLight"
                 ? styles.active
                 : ""
             }`}
           />
-          {/* 5. Full Yellow Light (Morphs in 5s after theme toggle) */}
           <img
             src={imgYellowLight}
             alt="Paul Zolik - full yellow light"
+            decoding="async"
             className={`${styles.circleImg} ${styles.imgYellowLight} ${
               yellowPhase === "yellowLight" ? styles.active : ""
             }`}
           />
         </div>
+
         <h2 className={styles.name}>
           <span>Hi, </span>
           <span>I&apos;m Paul</span>
         </h2>
+
         <article className={styles.heroBlurb}>
           <h3>
             Full-Stack Web Developer based on the Dorset coast, building
