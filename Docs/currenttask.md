@@ -2,12 +2,12 @@
 
 🎯 Active Target: Step 4 — Live Page Feedback & Corrections Sweep
 
-- [ ] **Task 2.2: Stabilize Avatar Loading & Stack Alignment (Item 5)**
+- [x] **Task 2.2: Stabilize Avatar Loading & Stack Alignment (Item 5)**
   * Inspect avatar image layers and `<picture>` elements in `HeroCard.jsx` / `HeroCard.module.css`.
   * Enforce strict `aspect-ratio` and absolute overlay centering (`inset: 0`) on image stack containers.
   * Prevent pre-styled or secondary avatar frames from rendering higher or out of alignment during initial load.
 
----- **Task 2.3 HeroCard Avatar Framing & Morph Sequence**
+----[x] **Task 2.3 HeroCard Avatar Framing & Morph Sequence**
 
 - Adjust `.avatarWrapper` and portrait image positioning on smaller screens so hair/headroom is not clipped.
   - Show the plain base portrait (`imgNoLight`) clearly on initial load before transitioning into the blue morph phases (`imgMinBlue` / `imgBlueLight`), and review any top-down/section transition behavior in `HeroCard.module.css`.
