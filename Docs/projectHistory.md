@@ -113,3 +113,11 @@ Next focus: Task 1.3 (aligning social icon colors in light mode).
   - Show the plain base portrait (`imgNoLight`) clearly on initial load before transitioning into the blue morph phases (`imgMinBlue` / `imgBlueLight`), and review any top-down/section transition behavior in `HeroCard.module.css`.
 
  [x]2.4 review the process of delivery that is give the desired effect normal face to min blue to light blue in dark mode ask for the relevent files for this
+ ## 3. Navigation & Section Landing Alignment
+
+- [ ] **Task 3.1: Calibrate Viewport Section Landing (Item 1)**
+  * Evaluate anchor navigation targets (`#about`, `#skills`, `#projects`, `#contact`).
+  * Apply `scroll-margin-top` to section containers or implement a viewport-aware smooth scroll helper.
+  * Ensure clicked sections land comfortably in the middle of the viewport on desktop/ultrawide displays rather than clipping at the top.
+
+---

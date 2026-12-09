@@ -2,15 +2,6 @@
 
 🎯 Active Target: Step 4 — Live Page Feedback & Corrections Sweep
 
-## 3. Navigation & Section Landing Alignment
-
-- [ ] **Task 3.1: Calibrate Viewport Section Landing (Item 1)**
-  * Evaluate anchor navigation targets (`#about`, `#skills`, `#projects`, `#contact`).
-  * Apply `scroll-margin-top` to section containers or implement a viewport-aware smooth scroll helper.
-  * Ensure clicked sections land comfortably in the middle of the viewport on desktop/ultrawide displays rather than clipping at the top.
-
----
-
 ## 4. Visual Polish, Destinations & Live Verification
 
 - [ ] **Task 4.1: Redesign / Polish Boat Icon (Item 6)**
