@@ -102,3 +102,14 @@ Next focus: Task 1.3 (aligning social icon colors in light mode).
   * Check `.footerContents` and mobile social link wrappers in `Footer.module.css`.
   * Replace fixed offsets or `100vw` container widths with centered flex wrapping (`flex-wrap: wrap; justify-content: center;`).
   * Ensure all social tap targets remain at least `44px × 44px` and stay within safe viewport bounds on narrow screens (`375px`).
+  - [x] **Task 2.2: Stabilize Avatar Loading & Stack Alignment (Item 5)**
+  * Inspect avatar image layers and `<picture>` elements in `HeroCard.jsx` / `HeroCard.module.css`.
+  * Enforce strict `aspect-ratio` and absolute overlay centering (`inset: 0`) on image stack containers.
+  * Prevent pre-styled or secondary avatar frames from rendering higher or out of alignment during initial load.
+
+----[x] **Task 2.3 HeroCard Avatar Framing & Morph Sequence**
+
+- Adjust `.avatarWrapper` and portrait image positioning on smaller screens so hair/headroom is not clipped.
+  - Show the plain base portrait (`imgNoLight`) clearly on initial load before transitioning into the blue morph phases (`imgMinBlue` / `imgBlueLight`), and review any top-down/section transition behavior in `HeroCard.module.css`.
+
+ [x]2.4 review the process of delivery that is give the desired effect normal face to min blue to light blue in dark mode ask for the relevent files for this
