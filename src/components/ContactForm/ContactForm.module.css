@@ -12,6 +12,7 @@
   border-radius: 20px;
   box-sizing: border-box;
   color: var(--text-color);
+  scroll-margin-top: clamp(1.5rem, 6vh, 3.5rem);
   transition: transform 0.6s cubic-bezier(0.33, 1, 0.68, 1),
     background-color 0.4s ease,
     border-color 0.4s ease;
@@ -127,6 +128,7 @@
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 1.5rem;
+    scroll-margin-top: clamp(4rem, 12vh, 8rem);
   }
 
   .contactForm h3,

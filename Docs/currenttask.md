@@ -2,8 +2,6 @@
 
 🎯 Active Target: Step 4 — Live Page Feedback & Corrections Sweep
 
- 
-
 ## 3. Navigation & Section Landing Alignment
 
 - [ ] **Task 3.1: Calibrate Viewport Section Landing (Item 1)**
