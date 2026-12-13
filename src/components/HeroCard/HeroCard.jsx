@@ -6,7 +6,7 @@ import imgBlueLight from "../../assets/images/halfmehalfrobotblue.jpeg?width=680
 import imgMinYel from "../../assets/images/halfmehalfrobotyel.jpeg?width=680&quality=75";
 import imgYellowLight from "../../assets/images/halfmehalfrobotyellow.jpeg?width=680&quality=75";
 
-import boatImage from "../../assets/images/boat.svg";
+import BoatIcon from "../../components/BoatIcon";
 import styles from "./HeroCard.module.css";
 import WaterVideo from "../WaterVideo/WaterVideo.jsx";
 
@@ -81,24 +81,42 @@ function HeroCard({ theme }) {
     let targetY = 0;
     let currentX = 0;
     let currentY = 0;
-    const speed = 0.0095;
+    let prevX = 0;
+    let targetTurnDeg = 0;
+    let currentTurnDeg = 0; // 0deg = facing right, 180deg = facing left
+
+    const dampening = 0.97;
+    const pullFactor = 1 - dampening;
     let isActive = true;
     let animationFrame;
 
     const handleMouseMove = (e) => {
       const centerX = window.innerWidth / 2;
       const centerY = window.innerHeight / 2;
-      targetX = (e.clientX - centerX) * 0.75;
-      targetY = (e.clientY - centerY) * 0.75;
+      targetX = (e.clientX - centerX) * 0.45;
+      targetY = (e.clientY - centerY) * 0.35;
     };
 
     const animate = () => {
       if (!isActive) return;
-      currentX += (targetX - currentX) * speed;
-      currentY += (targetY - currentY) * speed;
+
+      currentX += (targetX - currentX) * pullFactor;
+      currentY += (targetY - currentY) * pullFactor;
+
+      const vx = currentX - prevX;
+      prevX = currentX;
+
+      if (vx < -0.05) {
+        targetTurnDeg = -180;
+      } else if (vx > 0.05) {
+        targetTurnDeg = 0;
+      } else {
+        targetTurnDeg = -20;
+      }
+      currentTurnDeg = currentTurnDeg * dampening + targetTurnDeg * pullFactor;
 
       if (boatRef.current) {
-        boatRef.current.style.transform = `translate3d(calc(-50% + ${currentX}px), calc(-50% + ${currentY}px), 0)`;
+        boatRef.current.style.transform = `translate3d(calc(-50% + ${currentX}px), calc(-50% + ${currentY}px), 0) rotateY(${currentTurnDeg.toFixed(2)}deg)`;
       }
 
       animationFrame = requestAnimationFrame(animate);
@@ -242,7 +260,7 @@ function HeroCard({ theme }) {
 
         <div className={styles.boatContainer} aria-hidden="true">
           <div className={styles.boatAnimationWrapper} ref={boatRef}>
-            <img src={boatImage} alt="" className={styles.boat} />
+            <BoatIcon className={styles.boat} />
           </div>
         </div>
       </div>

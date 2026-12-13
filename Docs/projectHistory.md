@@ -119,5 +119,12 @@ Next focus: Task 1.3 (aligning social icon colors in light mode).
   * Evaluate anchor navigation targets (`#about`, `#skills`, `#projects`, `#contact`).
   * Apply `scroll-margin-top` to section containers or implement a viewport-aware smooth scroll helper.
   * Ensure clicked sections land comfortably in the middle of the viewport on desktop/ultrawide displays rather than clipping at the top.
-
+- [x] **Task 4.1: Redesign / Polish Boat Icon (Item 6)**
+  * Review current boat graphic implementation (SVG / CSS asset).
+  * Evaluate vector alternatives: minimal stroke SVG silhouette, subtle wave integration, or streamlined motion accent.
+  * Preserve `0.95` physics dampening feel without visually cluttering smaller screen sizes.
+  [x] **Task 4.1: Redesign / Polish Boat Icon (Item 6)**
+  * Kept current `BoatIcon` artwork and increased fluid `.boat` sizing (`clamp(42px, 7.5vw, 90px)`).
+  * Turned rotation toward the viewer (`rotateX(6deg)` with `-180deg` / `0deg` `rotateY` facing direction).
+  * Preserved `0.95` position dampening and applied `0.97` turn dampening for a slightly slower turn.
 ---
