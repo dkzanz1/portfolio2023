@@ -54,3 +54,4 @@ Calibrate viewport section landing (`scroll-margin-top` or smooth scroll helper)
 * **Key Values:**
 Dampening `0.95` (turn `0.97`), centering `rect.height / 2`, spine `10vw` (footer `12.5vw`), hover scale `1.08`, video `< 2.0MB` (`1.8MB` actual), About image `< 8KB`>.
 [X]Remove the missing Classic Anya project first and save.done 
+[x] Defined a clean 3-card mobile-first grid adjustment for ProjectCardRender.module.css 
