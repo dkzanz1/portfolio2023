@@ -3,6 +3,9 @@
 🎯 Active Target: Step 4 — Live Page Feedback & Corrections Sweep
 
 ## 4. Visual Polish, Destinations & Live Verification
+Remove the missing Classic Anya project first and save.done 
+
+Defined a clean 3-card mobile-first grid adjustment for ProjectCardRender.module.css (grid-column: 1 / -1 centered odd card on 768px+) alongside verifying all SocialFollow and Footer links.
 - [ ] **Task 4.2: Audit Social Links & External Destinations (Item 7)**
   * Review active social icons across Hero and Footer sections.
   * Prune or hide placeholder links (e.g., unused Facebook links).

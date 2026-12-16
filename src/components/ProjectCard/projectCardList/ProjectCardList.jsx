@@ -30,5 +30,4 @@ const ProjectCardRender = () => {
   );
 };
 
-// ✅ MANDATORY: This line makes the function available for other files to import.
 export default ProjectCardRender;

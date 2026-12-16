@@ -27,15 +27,6 @@ const ProjectInfo = [
     description:
       "A bespoke, from-scratch business landing page built for a commercial enterprise. Features a semantic HTML document structure and strict responsive layouts engineered to host complex industrial service datasets.",
   },
-  {
-    id: 4,
-    title: "Classic Anya Apparel",
-    url: "https://github.com/dkzanz1/e-commerce.git",
-    imgURL:
-      "https://images.pexels.com/photos/157040/pexels-photo-157040.jpeg?auto=compress&cs=tinysrgb&w=600",
-    description:
-      "A custom e-commerce prototype designed for a startup mail-order fashion brand. Implements modular UI components, high-resolution product inventory grids, and fluid media-query overrides to handle seamless apparel browsing.",
-  },
 ];
 
 export default ProjectInfo;

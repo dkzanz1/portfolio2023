@@ -44,6 +44,12 @@
     grid-template-columns: 1fr 1fr;
     padding: 2rem 5vw;
   }
+  .projectsGrid > *:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: 50%;
+    max-width: calc(50% - 1rem); /* adjust 1rem to half of your grid gap so width matches cards 1 & 2 */
+  }
 }
 
 @media (min-width: 1024px) {
@@ -61,16 +67,16 @@
   }
 
   .card:nth-child(1) {
-    grid-column: span 2;
-    grid-row: span 2;
+    grid-column: span 1;
+    grid-row: span 1;
   }
 
   .card:nth-child(3) {
-    grid-row: span 2;
+    grid-row: span 1;
   }
 
   .card:nth-child(4) {
-    grid-column: span 2;
+    grid-column: span 1;
   }
 
   .heroCard [class*="projectCardContentWrapper"] {
