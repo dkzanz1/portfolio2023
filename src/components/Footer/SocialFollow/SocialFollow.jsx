@@ -1,43 +1,19 @@
 import React from "react";
 import styles from "./SocialFollow.module.css";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import {
-  faYoutube,
-  faFacebook,
-  faTwitter,
-  faInstagram,
-  faGithub,
-} from "@fortawesome/free-brands-svg-icons";
+import { faLinkedin, faGithub } from "@fortawesome/free-brands-svg-icons";
 
 function SocialFollow() {
   const icons = [
     {
       id: 1,
-      href: "https://www.youtube.com/c/learnbuildteach",
-      icon: faYoutube,
-      label: "YouTube",
+      href: "https://www.linkedin.com/in/YOUR_HANDLE",
+      icon: faLinkedin,
+      label: "LinkedIn",
     },
     {
       id: 2,
-      href: "https://www.facebook.com/learnbuildteach",
-      icon: faFacebook,
-      label: "Facebook",
-    },
-    {
-      id: 3,
-      href: "https://www.twitter.com/jamesqquick",
-      icon: faTwitter,
-      label: "Twitter",
-    },
-    {
-      id: 4,
-      href: "https://www.instagram.com/c/learnbuildteach",
-      icon: faInstagram,
-      label: "Instagram",
-    },
-    {
-      id: 5,
-      href: "https://www.github.com/c/learnbuildteach",
+      href: "https://github.com/dkzanz1",
       icon: faGithub,
       label: "GitHub",
     },
