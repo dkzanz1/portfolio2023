@@ -51,21 +51,7 @@ transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
     transform: translateY(-5px) scale(1.1);
     color: var(--social-icon-hover); /* High-visibility nautical glow */
 }
-@media (min-width: 768px) {
-  .iconContainer {
-    justify-content: flex-start;
-    gap: 1.5rem;
-    padding: clamp(2rem, 8vh, 4rem) 12.5vw;
-  }
-
-  .socialContainerTitle {
-    flex: 0 1 auto;
-    text-align: left;
-    margin: 0 clamp(1rem, 2vw, 2rem) 0 0;
-  }
-}
-    
-
+   
 @media (min-width: 768px) {
   .iconContainer {
     justify-content: center; /* Resets to 10vw layout track */

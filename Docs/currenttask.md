@@ -3,7 +3,7 @@
 🎯 Active Target: Step 4 — Live Page Feedback & Corrections Sweep
 
 ## 4. Visual Polish, Destinations & Live Verification
- [ ] verify all SocialFollow and Footer links.
+
  
 - [ ] **Task 4.2: Audit Social Links & External Destinations (Item 7)**
   * Review active social icons across Hero and Footer sections.

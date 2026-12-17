@@ -55,3 +55,11 @@ Calibrate viewport section landing (`scroll-margin-top` or smooth scroll helper)
 Dampening `0.95` (turn `0.97`), centering `rect.height / 2`, spine `10vw` (footer `12.5vw`), hover scale `1.08`, video `< 2.0MB` (`1.8MB` actual), About image `< 8KB`>.
 [X]Remove the missing Classic Anya project first and save.done 
 [x] Defined a clean 3-card mobile-first grid adjustment for ProjectCardRender.module.css 
+Audited SocialFollow.jsx, SocialFollow.module.css, Footer.jsx, and Footer.module.css.
+
+Replaced placeholder tutorial URLs with your real GitHub profile ([https://github.com/dkzanz1](https://github.com/dkzanz1)) and LinkedIn link, and dropped unused social icons (YouTube, Twitter, Instagram, Facebook).
+
+Verified the updated links work live.
+
+Cleaned up GitHub visibility so showcase repos stay public.
+ DoD[x] verify all SocialFollow and Footer links.
