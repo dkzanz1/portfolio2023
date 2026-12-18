@@ -7,7 +7,7 @@ function SocialFollow() {
   const icons = [
     {
       id: 1,
-      href: "https://www.linkedin.com/in/YOUR_HANDLE",
+      href: "https://www.linkedin.com/in/paul-zolik-197898114/",
       icon: faLinkedin,
       label: "LinkedIn",
     },

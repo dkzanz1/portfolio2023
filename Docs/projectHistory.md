@@ -62,4 +62,18 @@ Replaced placeholder tutorial URLs with your real GitHub profile ([https://githu
 Verified the updated links work live.
 
 Cleaned up GitHub visibility so showcase repos stay public.
+
  DoD[x] verify all SocialFollow and Footer links.
+
+ [x] **Task 4.2: Audit Social Links & External Destinations (Item 7)**
+
+  [x]* Review active social icons across Hero and Footer sections.
+  * Prune or hide placeholder links (e.g., unused Facebook links).
+
+  sub note:-
+  Task 4.2 Status: Complete
+Burger Menu / Nav: Verified (About, Skills, Projects, Contact scroll cleanly; no unused socials).
+
+Footer Socials: Verified (GitHub and LinkedIn both open live profile pages).
+
+Placeholder Links: Pruned / none active.

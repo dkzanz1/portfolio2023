@@ -1,10 +1,6 @@
 # The ACE Protocol: portfolio2023-main
 
-
-
 ## 1. Architectural Standards
-
-
 
 * **Standard 1: Single Source of Truth** — This document governs all architectural, styling, and structural decisions.
 
@@ -62,15 +58,7 @@
 
 5. **Session Management:** Execute official "Session Start" and "Session Stop" protocols to manage context.
 
-
-
----
-
-
-
 ## 4. Git Conflict Resolution Protocol
-
-
 
 1. **Save Current State:** `git stash push -m "CONFLICT_SAVE"`
 
@@ -82,33 +70,16 @@
 
 5. **Safe Push:** `git push --force-with-lease`
 
-
-
----
-
-
-
 ## 5. Architectural Decisions & Milestones
-
-
 
 * **Scroll-Sync Parallax Decision:** Deprecated hover-zoom for `ProjectCard` stickers in favor of scroll-sync parallax for consistent behavior across touch and desktop interfaces.
 
 * **Physics Constant:** All floating and interactive elements operate with a `0.95` dampening multiplier to deliver a heavy, fluid feel.
 
-
-
----
-
-
-
 ## 6. Project Roadmap Status
-
-
 
 * [x] **Phase 1: Structural Core** (Hero, Burger Menu layout)
 
 * [x] **Phase 2: Design System** (`.modularBox` glassmorphism, fluid `clamp()` typography)
 
 * [x] **Phase 3: Glass & Physics Sprint** (`0.95` dampening calibration, mobile avatar physics)
-

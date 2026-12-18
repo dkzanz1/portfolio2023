@@ -4,11 +4,7 @@
 
 ## 4. Visual Polish, Destinations & Live Verification
 
- 
-- [ ] **Task 4.2: Audit Social Links & External Destinations (Item 7)**
-  * Review active social icons across Hero and Footer sections.
-  * Prune or hide placeholder links (e.g., unused Facebook links).
-  * Direct active icons strictly to verified profile targets (GitHub, LinkedIn, Email / `#contact`).
+
 
 - [ ] **Task 4.3: Cross-Viewport & Live Production Check**
   * Run cross-viewport check on mobile (`375px`), Chromebook, and ultrawide viewports.
